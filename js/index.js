@@ -52,6 +52,7 @@ fetch('https://api.github.com/users/androscript/repos')
     return response.json()
   })
   .then(repositories => {
+    console.log(repositories);
     for (let i = 0; i < repositories.length; i++){
       let project = document.createElement('li');
       project.innerHTML = repositories[i].name;
