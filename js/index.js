@@ -40,3 +40,24 @@ messageForm.addEventListener('submit', (e) => {
   newMessage.appendChild(removeButton);
   messageForm.reset();
 });
+
+let projectSection = document.querySelector('#projects');
+let projectList = projectSection.querySelector('ul');
+
+fetch('https://api.github.com/users/androscript/repos')
+  .then(response => {
+    if(!response.ok) {
+      throw new Error(response.status);
+    }
+    return response.json()
+  })
+  .then(repositories => {
+    for (let i = 0; i < repositories.length; i++){
+      let project = document.createElement('li');
+      project.innerHTML = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch(error => console.error(error));
+
+
