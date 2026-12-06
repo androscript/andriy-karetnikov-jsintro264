@@ -91,6 +91,16 @@ p, ul, li {
   margin-bottom: 15px;
 }
 
+#skills li:last-child {
+  margin-bottom: 0;
+}
+
+#projects ul {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  row-gap: 40px;
+}
+
 #connect {
   border-bottom: 0;
 }
