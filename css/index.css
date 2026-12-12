@@ -49,21 +49,21 @@ p, ul, li {
   background-color: #696969;
 }
 
-.nav-items li {
+.nav-item {
   padding: 15px;
 }
 
-.nav-items li:hover {
+.nav-item:hover {
   background-color: #f0f0f0;
 }
 
-.nav-items li a {
+.nav-item a {
   font-size: 20px;
   color: #f0f0f0;
   text-decoration: none;
 }
 
-.nav-items li:hover a {
+.nav-item:hover a {
   color: #696969;
 }
 
@@ -114,7 +114,7 @@ p, ul, li {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100px;
+  width: 120px;
   height: 50px;
   background-color: #696969;
   border-radius: 10px;
@@ -156,7 +156,7 @@ textarea {
   font-size: 20px;
 }
 
-button {
+#btn-submit {
   margin-top: 20px;
   padding: 10px 25px;
   font-size: 20px;
@@ -165,7 +165,7 @@ button {
   border-radius: 10px;
 }
 
-button:hover {
+#btn-submit:hover {
   cursor: pointer;
 }
 
