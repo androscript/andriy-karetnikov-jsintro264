@@ -1,9 +1,10 @@
 const display = document.getElementById('display');
 
+/*Getting location name*/
 async function fetchLocation() {
   try {
     let getLocation =  await fetch('https://geocoding-api.open-meteo.com/v1/search?name=Portland&count=1&language=en&format=json');
-    if(!getLocation.ok) throw new Error(response.status);
+    if(!getLocation.ok) throw new Error(getLocation.status);
     let locationData = await getLocation.json();
     let city = locationData.results[0].name;
     let state = locationData.results[0].admin1;
@@ -13,6 +14,7 @@ async function fetchLocation() {
     }
 }
 
+/*Getting temperature*/
 async function fetchTemperature() {
   try {
     let getTemperature = await fetch('https://api.open-meteo.com/v1/forecast?latitude=45.5234&longitude=-122.6762&models=ncep_gfs_seamless&current=temperature_2m&timezone=America%2FLos_Angeles&forecast_days=7&wind_speed_unit=ms&temperature_unit=fahrenheit&precipitation_unit=inch');
@@ -20,22 +22,14 @@ async function fetchTemperature() {
     let temperatureData = await getTemperature.json();
     let temperature = temperatureData.current.temperature_2m;
     let units = temperatureData.current_units.temperature_2m;
-/*
-    let getLocation =  await fetch('https://geocoding-api.open-meteo.com/v1/search?name=Portland&count=1&language=en&format=json');
-    if(!getLocation.ok) throw new Error(response.status);
-    let locationData = await getLocation.json();
-    let city = locationData.results[0].name;
-    let state = locationData.results[0].admin1;*/
-
     let {city, state} = await fetchLocation();
-    
     display.innerHTML = `<p>Current temperature:</p></br>${city}, ${state} - ${temperature} ${units}`;
-
   } catch(error) {
       display.innerHTML = '<p>Something went wrong.</p>'
     }
 }
 
+/*Getting air quality*/
 async function fetchAirQuality() {
   try {
     let getAirQuality = await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=45.5234&longitude=-122.6762&hourly=pm10,pm2_5&current=us_aqi&timezone=America%2FLos_Angeles&domains=cams_global')
@@ -54,19 +48,17 @@ async function fetchAirQuality() {
     } else if (aqi >= 301 && aqi <= 500) {
       airQuality = 'Hazardous';
     }
-  
     let {city, state} = await fetchLocation();
-
     display.innerHTML = `<p>Current air quality:</p></br>${city}, ${state} - ${airQuality}`;
   } catch(error) {
       display.innerHTML = '<p>Something went wrong.</p>'
     }
 }
 
+/*Displaying information on the page*/
 document
   .getElementById('btn-temperature')
   .addEventListener('click', fetchTemperature);
-  
 
 document
   .getElementById('btn-airQuality')

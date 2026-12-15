@@ -1,3 +1,4 @@
+/*General styles*/
 body {
   font-family: Verdana, Tahoma, sans-serif;
   color: #696969;
@@ -25,23 +26,27 @@ section:last-of-type::after {
   border-bottom: 0;
 }
 
-h1, h2 {
+h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 40px;
+  font-weight: 500;
+  font-style: italic;
+  color: #2f4f4f;
+}
+
+h2 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 30px;
   font-weight: 400;
   color: #2f4f4f;
 }
 
-h1 {
-  font-size: 40px;
-  font-weight: 500;
-  font-style: italic;
-}
-
 p, ul, li {
   margin: 0;
+  font-size: 18px;
 }
 
+/*Styles for navigation links*/
 .nav-items {
   display: flex;
   align-items: center;
@@ -49,15 +54,14 @@ p, ul, li {
   background-color: #696969;
 }
 
-.nav-item {
-  padding: 15px;
-}
-
 .nav-item:hover {
   background-color: #f0f0f0;
+  cursor: pointer;
 }
 
 .nav-item a {
+  display: block;
+  padding: 15px;
   font-size: 20px;
   color: #f0f0f0;
   text-decoration: none;
@@ -67,6 +71,7 @@ p, ul, li {
   color: #696969;
 }
 
+/*Styles for experience section*/
 .experience-item {
   margin-bottom: 25px;
 }
@@ -82,6 +87,7 @@ p, ul, li {
   margin-bottom: 10px;
 }
 
+/*Styles for skills section*/
 #skills ul {
   display: flex;
   flex-direction: column;
@@ -95,12 +101,15 @@ p, ul, li {
   margin-bottom: 0;
 }
 
+
+/*Styles for projects section*/
 #projects ul {
   display: grid;
   grid-template-columns: auto auto auto auto;
   row-gap: 40px;
 }
 
+/*Styles for connect section*/
 #connect {
   border-bottom: 0;
 }
@@ -117,15 +126,18 @@ p, ul, li {
   width: 120px;
   height: 50px;
   background-color: #696969;
+  border: 2px solid #f0f0f0;
   border-radius: 10px;
 }
 
 .connect-links li:hover {
   background-color: #f0f0f0;
+  border: 2px solid#696969;
 }
 
 .connect-links li:hover a {
   color: #696969;
+  
 }
 
 .connect-links a {
@@ -134,6 +146,7 @@ p, ul, li {
   text-decoration: none;
 }
 
+/*Styles for the form*/
 label {
   font-size: 20px;
 }
@@ -169,6 +182,12 @@ textarea {
   cursor: pointer;
 }
 
+/*Styles for messages section*/
+#messages ul {
+  display: flex;
+  flex-direction: column;
+}
+
 #messages li {
   margin-bottom: 20px;
   margin-right: 50px;
@@ -191,6 +210,7 @@ textarea {
  cursor: pointer;
 }
 
+/*Styles for footer*/
 footer {
   display: flex;
   align-items: center;
