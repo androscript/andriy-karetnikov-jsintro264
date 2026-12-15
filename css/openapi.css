@@ -25,7 +25,8 @@
   font-size: 20px;
 }
 
-p {
+#display p {
+  font-size: 20px;
   text-decoration: underline;
 }
 

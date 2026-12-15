@@ -1,3 +1,4 @@
+/*Creating footer*/
 let footer = document.createElement('footer');
 document.body.appendChild(footer);
 
@@ -7,6 +8,7 @@ let copyright = document.createElement('p');
 copyright.innerHTML = '&#169; Andriy Karetnikov ' + thisYear;
 footer.appendChild(copyright);
 
+/*Adding content for skills section*/
 let skills = ['HTML, CSS, JavaScript', 'Completed course: <a href="https://www.codecademy.com/profiles/Androscript" target="_blank">Codecademy: Learn HTML</a>', 'Completed course: <a href="https://www.codecademy.com/profiles/Androscript" target="_blank">Codecademy: Learn CSS</a>'];
 let skillsSection = document.querySelector('#skills');
 let skillsList = skillsSection.querySelector('ul');
@@ -16,6 +18,7 @@ for (let i = 0; i < skills.length; i++){
   skillsList.appendChild(skill);
 }
 
+/*Adding users' messages to the message section*/
 let messageForm = document.forms['leave_message'];
 messageForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -29,7 +32,6 @@ messageForm.addEventListener('submit', (e) => {
   newMessage.innerHTML = 
     `<a href='mailto:${usersEmail}'>${usersName}</a>
     <span>${usersMessage}</span>`;
-  messageList.appendChild(newMessage);
   let removeButton = document.createElement('button');
   removeButton.textContent = 'remove';
   removeButton.type = 'button';
@@ -38,9 +40,11 @@ messageForm.addEventListener('submit', (e) => {
     entry.remove();
   });
   newMessage.appendChild(removeButton);
+  messageList.appendChild(newMessage);
   messageForm.reset();
 });
 
+/*Adding content to the messages section*/
 let projectSection = document.querySelector('#projects');
 let projectList = projectSection.querySelector('ul');
 
