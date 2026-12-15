@@ -183,6 +183,11 @@ textarea {
 }
 
 /*Styles for messages section*/
+#messages ul {
+  display: flex;
+  flex-direction: column;
+}
+
 #messages li {
   margin-bottom: 20px;
   margin-right: 50px;
